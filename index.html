@@ -13180,7 +13180,7 @@ async function guardarBloqueo(){
       }
       saveTurnosLocal(_all);
     }
-    _toastMsg = _chg ? 'Bloqueo agregado — se cancelaron los turnos en ese horario ✓' : 'Bloqueo agregado ✓';
+    _toastMsg = _cancelados.length ? 'Bloqueo agregado — se cancelaron los turnos en ese horario ✓' : 'Bloqueo agregado ✓';
   }
   document.getElementById('bloqueoFecha').value='';
   document.getElementById('bloqueoFechaIni').value='';
