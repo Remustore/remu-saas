@@ -302,7 +302,7 @@ async function guardarCubierta(){
   if(!p3 && contado){ const cp=_calcCuotas(contado); p3=cp.p3; p6=cp.p6; p12=cp.p12; }
   const existId = document.getElementById('cubId').value;
   const c = {
-    id: existId || crypto.randomUUID(),
+    id: existId || _uuid(),
     medida, marca,
     segmento: document.getElementById('cubSegmento').value||'Media',
     stock: parseInt(document.getElementById('cubStock').value)||0,
@@ -855,7 +855,7 @@ async function guardarClienteGomeria(){
   if(!patente){ showToast('La patente es obligatoria','err'); return; }
   const existId = document.getElementById('cliGomId').value;
   const c = {
-    id: existId || crypto.randomUUID(),
+    id: existId || _uuid(),
     patente,
     nombre: document.getElementById('cliGomNombre').value.trim(),
     tel: document.getElementById('cliGomTel').value.trim(),
@@ -1229,7 +1229,7 @@ async function guardarServicioGomeria(){
   if(!tipo || tipo==='__otro__'){ showToast('Completá el nombre del servicio nuevo primero','err'); return; }
   const esCubierta = tipo==='Cambio de cubiertas'||tipo==='Rotación de cubiertas';
   const s = {
-    id: crypto.randomUUID(),
+    id: _uuid(),
     cliente_id: clienteId,
     fecha: document.getElementById('srvGomFecha').value || tod(),
     km: parseInt(document.getElementById('srvGomKm').value)||0,
